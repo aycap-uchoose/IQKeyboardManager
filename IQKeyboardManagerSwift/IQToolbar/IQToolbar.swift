@@ -23,9 +23,20 @@
 
 import UIKit
 
+class FixedToolbar: UIToolbar {
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        if #available(iOS 26.0, *) {
+            for subview in subviews where NSStringFromClass(type(of: subview)).contains("Button") {
+                subview.center.y = bounds.midY
+            }
+        }
+    }
+}
+
 /** @abstract   IQToolbar for IQKeyboardManager.    */
 @available(iOSApplicationExtension, unavailable)
-@objc open class IQToolbar: UIToolbar, UIInputViewAudioFeedback {
+@objc open class IQToolbar: FixedToolbar, UIInputViewAudioFeedback {
 
     private static var _classInitialize: Void = classInitialize()
 
