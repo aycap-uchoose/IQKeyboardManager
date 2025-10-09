@@ -23,12 +23,18 @@
 
 import UIKit
 
-open class FixedToolbar: UIToolbar {
-    override func layoutSubviews() {
+@objc open class FixedToolbar: UIToolbar {
+    open override func layoutSubviews() {
         super.layoutSubviews()
+        
+        // แพตช์เฉพาะบน iOS 26 เท่านั้น
         if #available(iOS 26.0, *) {
-            for subview in subviews where NSStringFromClass(type(of: subview)).contains("Button") {
-                subview.center.y = bounds.midY
+            for subview in subviews {
+                // ตรวจสอบเฉพาะ subview ที่น่าจะเป็นปุ่ม (system UIBarButtonItem)
+                let className = NSStringFromClass(type(of: subview))
+                if className.contains("Button") || className.contains("Label") {
+                    subview.center.y = bounds.midY
+                }
             }
         }
     }
