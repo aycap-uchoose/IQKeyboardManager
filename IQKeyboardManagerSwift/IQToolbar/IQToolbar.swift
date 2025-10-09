@@ -23,7 +23,7 @@
 
 import UIKit
 
-class FixedToolbar: UIToolbar {
+open class FixedToolbar: UIToolbar {
     override func layoutSubviews() {
         super.layoutSubviews()
         if #available(iOS 26.0, *) {
